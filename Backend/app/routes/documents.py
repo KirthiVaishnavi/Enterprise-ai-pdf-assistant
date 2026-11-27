@@ -26,6 +26,12 @@ def upload_documents(
     chunks=chunk_pages(pages)
     
     texts=[chunk["text"] for chunk in chunks]
+   
+    print(
+       f"UPLOAD DEBUG: user_id={current_user.id}, "
+       f"filename={file.filename}, "
+       f"chunks={len(texts)}"
+    )
     
     embeddings=generate_embeddings(texts)
     
