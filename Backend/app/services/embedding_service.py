@@ -112,7 +112,15 @@ def generate_gemini_embeddings(texts: list[str]) -> list:
             embeddings.append(embedding["values"])
         return embeddings
     
-    except(httpx.HTTPError, ValueError) as e:
+    except httpx.HTTPStatusError as e:
+        print("Gemini embedding status:", e.response.status_code)
+        print("Gemini embedding response:", e.response.text[:2000])
+        raise EmbeddingServiceError(
+            "Gemini embedding service unavailable"
+        ) from e
+
+    except (httpx.HTTPError, ValueError) as e:
+        print("Gemini embedding error:", str(e))
         raise EmbeddingServiceError(
             "Gemini embedding service unavailable"
         ) from e
